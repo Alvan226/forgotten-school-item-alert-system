@@ -1,15 +1,21 @@
+
 # Local configuration and secrets
+# Prevent private configuration files and environment variables
+# from being uploaded to the GitHub repository.
 .env
 config.local.php
 
 # Temporary and backup files
+# Ignore log files, temporary files and backup copies.
 *.log
 *.tmp
 *.bak
 
 # Operating system files
+# Ignore files automatically created by operating systems.
 .DS_Store
 Thumbs.db
 
 # IDE settings
+# Ignore Visual Studio Code workspace settings.
 .vscode/

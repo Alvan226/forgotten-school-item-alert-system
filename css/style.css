@@ -1,5 +1,17 @@
 
+/* ==================================================
+   FORGOTTEN SCHOOL ITEM ALERT SYSTEM
+   Main stylesheet: style.css
+   Purpose: Controls the appearance and layout of
+   all pages in the system.
+   ================================================== */
+
+
 /* 1. GLOBAL VARIABLES */
+
+/* Define reusable colours, shadows and other values.
+   These variables make it easier to maintain a
+   consistent design throughout the system. */
 :root {
     --navy: #123d7a;
     --blue: #2463a6;
@@ -20,15 +32,22 @@
     --shadow-hover: 0 14px 32px rgba(22, 50, 85, 0.15);
 }
 
+
 /* 2. GENERAL STYLING */
+
+/* Apply border-box sizing to all elements.
+   This includes padding and borders in an element's width. */
 * {
     box-sizing: border-box;
 }
 
+/* Enable smooth scrolling when navigating within a page. */
 html {
     scroll-behavior: smooth;
 }
 
+/* Set the general font, background, text colour and spacing
+   used throughout the website. */
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
@@ -41,6 +60,7 @@ body {
     line-height: 1.6;
 }
 
+/* Style all hyperlinks and define their hover effect. */
 a {
     color: var(--blue);
     text-decoration: none;
@@ -51,6 +71,8 @@ a:hover {
     color: var(--bright-blue);
 }
 
+/* Use the same font family for form controls as the rest
+   of the website. */
 button,
 input,
 select,
@@ -58,7 +80,11 @@ textarea {
     font-family: inherit;
 }
 
+
 /* 3. HEADER AND NAVIGATION */
+
+/* Style the main header containing the system logo,
+   system name and navigation menu. */
 .site-header {
     background: rgba(255, 255, 255, 0.96);
     border-bottom: 3px solid #dbeafe;
@@ -73,6 +99,7 @@ textarea {
     z-index: 10;
 }
 
+/* Arrange the brand icon and system name horizontally. */
 .brand {
     display: flex;
     align-items: center;
@@ -80,6 +107,7 @@ textarea {
     color: var(--navy);
 }
 
+/* Create the square gradient background for the FS logo. */
 .brand-icon {
     display: grid;
     place-items: center;
@@ -93,16 +121,19 @@ textarea {
     box-shadow: 0 5px 14px rgba(99, 102, 241, 0.25);
 }
 
+/* Set the size of the system name in the header. */
 .brand strong {
     font-size: 16px;
 }
 
+/* Display the system tagline below the system name. */
 .brand small {
     display: block;
     color: var(--muted);
     font-size: 12px;
 }
 
+/* Arrange navigation links horizontally. */
 nav {
     display: flex;
     gap: 10px;
@@ -110,6 +141,7 @@ nav {
     align-items: center;
 }
 
+/* Style individual navigation links. */
 nav a {
     font-size: 14px;
     font-weight: 600;
@@ -118,13 +150,18 @@ nav a {
     transition: 0.2s ease;
 }
 
+/* Change the navigation link background when hovered over. */
 nav a:hover {
     background: linear-gradient(120deg, #dbeafe, #ede9fe);
     color: var(--navy);
     text-decoration: none;
 }
 
+
 /* 4. MAIN CONTENT */
+
+/* Control the width, spacing and animation of the main
+   content displayed on each page. */
 .container {
     width: min(100% - 36px, 1050px);
     margin: 42px auto 70px;
@@ -132,6 +169,7 @@ nav a:hover {
     animation: fadeIn 0.4s ease;
 }
 
+/* Style the main heading section of each page. */
 .page-heading {
     margin-bottom: 32px;
     padding: 32px;
@@ -141,6 +179,7 @@ nav a:hover {
     box-shadow: var(--shadow);
 }
 
+/* Style small uppercase labels appearing above page headings. */
 .eyebrow {
     text-transform: uppercase;
     letter-spacing: 1.5px;
@@ -150,6 +189,7 @@ nav a:hover {
     margin-bottom: 8px;
 }
 
+/* Set the appearance of the main page headings. */
 h1 {
     color: var(--navy);
     font-size: clamp(28px, 4vw, 40px);
@@ -157,28 +197,39 @@ h1 {
     margin: 0 0 10px;
 }
 
+/* Set the appearance of second-level headings. */
 h2 {
     color: var(--navy);
     margin-top: 0;
 }
 
+/* Set the appearance of third-level headings. */
 h3 {
     color: var(--ink);
 }
 
+/* Use a muted colour for introductory text and secondary
+   information. */
 .page-heading p:last-child,
 .muted {
     color: var(--muted);
 }
 
+
 /* 5. DASHBOARD GRID */
+
+/* Arrange dashboard cards in a responsive grid.
+   The number of columns adjusts depending on available space. */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 22px;
 }
 
+
 /* 6. CARDS */
+
+/* Define the general appearance of content cards. */
 .card {
     display: block;
     background: rgba(255, 255, 255, 0.94);
@@ -192,11 +243,15 @@ h3 {
                 border-color 0.25s ease;
 }
 
+/* Add a stronger shadow and border colour when a card
+   is hovered over. */
 .card:hover {
     box-shadow: var(--shadow-hover);
     border-color: #a9c9f3;
 }
 
+/* Add a coloured top border and positioning to
+   clickable dashboard cards. */
 .link-card {
     position: relative;
     overflow: hidden;
@@ -204,6 +259,7 @@ h3 {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* Add a decorative circular shape to clickable cards. */
 .link-card::after {
     content: "";
     position: absolute;
@@ -218,16 +274,19 @@ h3 {
     pointer-events: none;
 }
 
+/* Enlarge the decorative circle when the card is hovered over. */
 .link-card:hover::after {
     transform: scale(1.5);
 }
 
+/* Move clickable cards slightly upwards when hovered over. */
 .link-card:hover {
     transform: translateY(-7px);
     box-shadow: var(--shadow-hover);
     text-decoration: none;
 }
 
+/* Style small labels displayed inside dashboard cards. */
 .link-card span,
 .metric span {
     display: inline-block;
@@ -239,49 +298,62 @@ h3 {
     font-weight: bold;
 }
 
+/* Style headings inside clickable cards. */
 .link-card h2 {
     margin: 12px 0 8px;
     font-size: 20px;
     line-height: 1.4;
 }
 
+/* Style descriptions inside clickable cards. */
 .link-card p {
     color: var(--muted);
     margin-bottom: 0;
 }
 
+
 /* 7. COLOURFUL DASHBOARD CARDS */
+
+/* Give the first dashboard card a blue background. */
 .grid > a.card:nth-child(1) {
     background: #dbeafe !important;
     border-top: 6px solid #2563eb !important;
 }
 
+/* Give the second dashboard card a purple background. */
 .grid > a.card:nth-child(2) {
     background: #ede9fe !important;
     border-top: 6px solid #8b5cf6 !important;
 }
 
+/* Give the third dashboard card a teal background. */
 .grid > a.card:nth-child(3) {
     background: #ccfbf1 !important;
     border-top: 6px solid #0d9488 !important;
 }
 
+/* Give the fourth dashboard card an orange background. */
 .grid > a.card:nth-child(4) {
     background: #ffedd5 !important;
     border-top: 6px solid #f97316 !important;
 }
 
+/* Give the fifth dashboard card a green background. */
 .grid > a.card:nth-child(5) {
     background: #dcfce7 !important;
     border-top: 6px solid #16a34a !important;
 }
 
+/* Give the sixth dashboard card a pink background. */
 .grid > a.card:nth-child(6) {
     background: #fce7f3 !important;
     border-top: 6px solid #db2777 !important;
 }
 
+
 /* 8. FORMS */
+
+/* Set the maximum width and appearance of form containers. */
 .form-card {
     max-width: 560px;
     background: rgba(255, 255, 255, 0.96);
@@ -289,12 +361,15 @@ h3 {
     box-shadow: var(--shadow);
 }
 
+/* Display form labels above their corresponding input fields. */
 label {
     display: block;
     font-weight: 600;
     margin: 13px 0 6px;
 }
 
+/* Style text inputs, dropdown lists and text areas.
+   Checkbox inputs are excluded from this general styling. */
 input:not([type=checkbox]),
 select,
 textarea {
@@ -308,6 +383,7 @@ textarea {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Highlight form fields when users click or tab into them. */
 input:focus,
 select:focus,
 textarea:focus {
@@ -316,13 +392,17 @@ textarea:focus {
     box-shadow: 0 0 0 3px rgba(54, 133, 232, 0.15);
 }
 
+/* Style checkbox controls used in forms and checklists. */
 input[type=checkbox] {
     margin-right: 9px;
     accent-color: var(--blue);
     cursor: pointer;
 }
 
+
 /* 9. BUTTONS */
+
+/* Define the general appearance of action buttons. */
 .button {
     display: inline-block;
     margin-top: 18px;
@@ -340,6 +420,7 @@ input[type=checkbox] {
     box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
 }
 
+/* Change the button appearance and position when hovered over. */
 .button:hover {
     background: linear-gradient(135deg, #2563eb, #7c3aed);
     transform: translateY(-2px);
@@ -347,23 +428,30 @@ input[type=checkbox] {
     color: white;
 }
 
+/* Return the button to its normal position when clicked. */
 .button:active {
     transform: translateY(0);
 }
 
+/* Provide a visible outline when buttons or links receive
+   keyboard focus for accessibility. */
 button:focus-visible,
 a:focus-visible {
     outline: 3px solid #8bbcff;
     outline-offset: 3px;
 }
 
+
 /* 10. TABLES */
+
+/* Allow tables to scroll horizontally when necessary. */
 .table-wrap {
     overflow-x: auto;
     border-radius: 12px;
     box-shadow: var(--shadow);
 }
 
+/* Set the general dimensions and appearance of tables. */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -371,6 +459,8 @@ table {
     background: white;
 }
 
+/* Align table headings and data cells to the left
+   and add spacing between their contents. */
 th,
 td {
     text-align: left;
@@ -378,25 +468,33 @@ td {
     border-bottom: 1px solid var(--line);
 }
 
+/* Give table headings a blue gradient background. */
 th {
     background: linear-gradient(135deg, #1e40af, #6366f1);
     color: white;
     font-weight: bold;
 }
 
+/* Add a smooth background transition to table rows. */
 tbody tr {
     transition: background 0.2s ease;
 }
 
+/* Highlight a table row when the user moves the pointer over it. */
 tbody tr:hover {
     background: #f0f6ff;
 }
 
+/* Remove the bottom border from the last table row. */
 tbody tr:last-child td {
     border-bottom: none;
 }
 
+
 /* 11. CHECKLIST */
+
+/* Style checklist labels and align their checkbox controls
+   with the corresponding school item descriptions. */
 .checklist label {
     padding: 15px;
     border-bottom: 1px solid var(--line);
@@ -407,11 +505,16 @@ tbody tr:last-child td {
     transition: background 0.2s ease;
 }
 
+/* Highlight checklist entries when hovered over. */
 .checklist label:hover {
     background: var(--light-blue);
 }
 
+
 /* 12. STATUS MESSAGES */
+
+/* Style small status indicators used to communicate
+   the current state of an item or record. */
 .status {
     display: inline-block;
     color: var(--green);
@@ -422,6 +525,8 @@ tbody tr:last-child td {
     font-weight: bold;
 }
 
+/* Display success messages using a green background
+   and a coloured border on the left. */
 .success {
     background: #e8f7ef;
     color: var(--green);
@@ -431,6 +536,8 @@ tbody tr:last-child td {
     border-left: 4px solid var(--green);
 }
 
+/* Display error messages using a red background
+   and a coloured border on the left. */
 .error {
     background: #fff0f0;
     color: var(--red);
@@ -440,7 +547,11 @@ tbody tr:last-child td {
     border-left: 4px solid var(--red);
 }
 
+
 /* 13. REMINDERS AND NOTIFICATIONS */
+
+/* Give reminder messages a coloured left border,
+   rounded corners and a subtle shadow. */
 .reminder {
     border-left: 5px solid var(--bright-blue);
     background: rgba(255, 255, 255, 0.96);
@@ -448,15 +559,21 @@ tbody tr:last-child td {
     box-shadow: var(--shadow);
 }
 
+/* Adjust spacing around reminder message paragraphs. */
 .reminder p {
     margin-bottom: 6px;
 }
 
+/* Display reminder dates and other secondary details
+   using a muted text colour. */
 .reminder small {
     color: var(--muted);
 }
 
+
 /* 14. DASHBOARD METRICS */
+
+/* Make dashboard statistics larger and more noticeable. */
 .metric strong {
     display: block;
     font-size: 34px;
@@ -464,7 +581,11 @@ tbody tr:last-child td {
     margin-top: 8px;
 }
 
+
 /* 15. FOOTER */
+
+/* Centre the footer text and separate the footer
+   from the main page content. */
 .site-footer {
     text-align: center;
     color: var(--muted);
@@ -474,7 +595,11 @@ tbody tr:last-child td {
     font-size: 13px;
 }
 
+
 /* 16. ANIMATIONS */
+
+/* Define the fade-in animation used when page content loads.
+   Content gradually becomes visible while moving upwards. */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -487,91 +612,119 @@ tbody tr:last-child td {
     }
 }
 
+
 /* 17. RESPONSIVE DESIGN */
+
+/* Adjust the layout for tablets and medium-sized screens. */
 @media (max-width: 768px) {
+
+    /* Align header content towards the left on smaller screens. */
     .site-header {
         align-items: flex-start;
         padding: 16px 20px;
     }
 
+    /* Allow navigation to occupy the full available width. */
     nav {
         width: 100%;
         gap: 6px;
     }
 
+    /* Reduce navigation link sizes on smaller screens. */
     nav a {
         font-size: 13px;
         padding: 8px 10px;
     }
 
+    /* Reduce the main content width and top spacing. */
     .container {
         width: calc(100% - 28px);
         margin-top: 25px;
     }
 
+    /* Reduce the padding inside page headings. */
     .page-heading {
         padding: 22px;
     }
 
+    /* Display dashboard cards in two columns. */
     .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
     }
 
+    /* Reduce card padding to fit smaller screens. */
     .card {
         padding: 19px;
     }
 }
 
+/* Further adjust the layout for mobile phones. */
 @media (max-width: 480px) {
+
+    /* Reduce the system name font size. */
     .brand strong {
         font-size: 14px;
     }
 
+    /* Reduce the dimensions of the brand icon. */
     .brand-icon {
         width: 42px;
         height: 42px;
     }
 
+    /* Reduce navigation spacing on narrow screens. */
     nav {
         gap: 4px;
     }
 
+    /* Make navigation links smaller on mobile phones. */
     nav a {
         font-size: 12px;
         padding: 7px 8px;
     }
 
+    /* Adjust the main content width and spacing. */
     .container {
         width: calc(100% - 24px);
         margin-top: 20px;
     }
 
+    /* Reduce the size of page heading sections. */
     .page-heading {
         padding: 18px;
         margin-bottom: 22px;
     }
 
+    /* Display dashboard cards in a single column. */
     .grid {
         grid-template-columns: 1fr;
     }
 
+    /* Reduce card padding for mobile screens. */
     .card {
         padding: 18px;
     }
 
+    /* Make buttons occupy the full available width. */
     .button {
         width: 100%;
         text-align: center;
     }
 
+    /* Reduce spacing inside table cells. */
     th,
     td {
         padding: 11px;
     }
 }
 
+
 /* 18. ACCESSIBILITY */
+
+/* Respect the user's reduced-motion preference.
+   This reduces animations and transitions for users
+   who prefer less movement on their devices. */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

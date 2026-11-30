@@ -1,15 +1,32 @@
+
 <?php
 
+// --------------------------------------------------
+// COMMAND-LINE ACCESS RESTRICTION
+// --------------------------------------------------
+
 // This script must only run through the command line.
-// Windows Task Scheduler will execute it automatically.
+// Windows Task Scheduler executes it automatically.
 if (PHP_SAPI !== 'cli') {
+
+    // Return HTTP status code 403 if someone tries to
+    // access the script directly through a web browser.
     http_response_code(403);
+
+    // Stop the script and display an access-denied message.
     exit("Access denied.");
 }
 
+// Include the database connection file.
+// __DIR__ ensures the correct directory is used.
 require_once __DIR__ . '/includes/db.php';
 
-// Generate reminders for today's outstanding school items.
+// --------------------------------------------------
+// GENERATE DAILY REMINDERS
+// --------------------------------------------------
+
+// Generate in-app notifications for students who have
+// outstanding school items required for their classes today.
 $sql = "
     INSERT IGNORE INTO NOTIFICATION
         (
@@ -59,19 +76,32 @@ $sql = "
         AND COALESCE(cs.is_packed, 0) = 0
 ";
 
+// --------------------------------------------------
+// EXECUTE THE REMINDER GENERATION QUERY
+// --------------------------------------------------
+
+// Execute the SQL statement to create notifications.
 if ($conn->query($sql)) {
 
+    // Get the number of notification records created.
     $created = $conn->affected_rows;
 
+    // Display a success message in the command-line output.
     echo "Automatic reminder process completed successfully.\n";
+
+    // Display the number of new notifications generated.
     echo "New notifications created: " . $created . "\n";
 
 } else {
 
+    // Display an error message if reminder generation fails.
     echo "Reminder generation failed.\n";
+
+    // Display the database error to help identify the problem.
     echo "Database error: " . $conn->error . "\n";
 }
 
+// Close the database connection after processing reminders.
 $conn->close();
 
 ?>
