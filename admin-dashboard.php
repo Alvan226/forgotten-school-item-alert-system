@@ -50,7 +50,11 @@ function getCount($conn, $table) {
 }
 
 // Retrieve the total number of registered students.
-$total_students = getCount($conn, "STUDENT");
+$student_result = $conn->query(
+    "SELECT COUNT(*) AS total FROM STUDENT WHERE role = 'student'"
+);
+
+$total_students = $student_result->fetch_assoc()["total"];
 
 // Retrieve the total number of course administrators.
 $total_admins = getCount($conn, "COURSE_ADMIN");

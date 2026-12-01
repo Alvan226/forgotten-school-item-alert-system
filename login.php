@@ -24,8 +24,6 @@ require_once 'includes/db.php';
 // Variable used to store login error messages.
 $error = "";
 
-// Generate a CSRF token if one does not already exist.
-// This token helps protect the login form from forged submissions.
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -313,7 +311,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             // Get the password input element using its ID.
             const passwordField = document.getElementById("password");
 
-            // If the password is hidden, change its type to text.
+
             if (passwordField.type === "password") {
                 passwordField.type = "text";
 
